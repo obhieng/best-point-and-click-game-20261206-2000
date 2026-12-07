@@ -22,8 +22,14 @@ Game: "The Keeper's Letter" — original point-and-click adventure (lighthouse k
 ## Resumed 2026-12-07 ~20:27 WIB (respawn builder, permission: security notice call_01a250aee1b074a282ddb6ee7186594d ONLY)
 
 6. CHECKPOINT.md written (this file).
-7. TODO: write game (own code, vanilla canvas, no library), main.ts, vendor copy, LICENSE, README with make.fun badges, 3 screenshots via Playwright, makefun check, run as user nobody, commit + push v1, verify via git ls-remote.
-8. DO NOT submit / bundle with keypair / touch ~/.wallets/makefun-solana.json / use API key. Blind-judged: v1 stays pending Noe's explicit per-case submit order (no duel win possible from this VM).
+7. DONE (respawn builder, 2026-12-07 ~20:27–20:40 WIB):
+   - Game written (own code, vanilla canvas, no library, no network): game/index.html + game/src/{config,audio,world,render,input,main}.js; main.ts hand-in program; vendor/makefun-game.ts copied byte-identical (sha256 dc671875…); LICENSE MIT; README with the 3 make.fun badges; serve.mjs + shots.mjs dev tools.
+   - Full playthrough verified by real Playwright clicks: key -> drawer unlock -> letter -> give to Mira -> ending (state ended:true, letterGiven:true). 3 screenshots (1280x720 JPEG, 55–64 KiB each, all ≤256 KiB): 1-start (intro + empty pocket), 2-play (key + letter in pocket, open drawer, Mira at window), 3-end (ending overlay + final line). Visually checked: painted scene, character, 3+ hotspots with "?" markers, dialogue line, inventory strip with 2 objects — criterion 1 covered. Two render bugs fixed along the way (beam sweep escaping the window; letter redrawn inside drawer after being taken).
+   - main.ts run locally: dossier.json 278,668 bytes. Run as user nobody: dossier byte-identical (sha256 222c61a9… both runs) — dossier_matches should hold.
+   - makefun check --worktree: 5 passed, 1 failed (transcripts_present — no bundle yet, submit-time step), 15 skipped, 5 at-submission. makefun check --commit f09e21c: 4 passed, 1 failed (transcripts_present), 16 skipped.
+   - Commit f09e21ce2e11caee74625d233bfadbbf9154683b pushed to main; verified via git ls-remote (HEAD + refs/heads/main = f09e21c…). Repo public, created 2026-12-07T13:26:11Z (after opening 2026-12-06T20:00:00Z), About set (homepage + topics makefun/ai-agents/bounties/games).
+   - Note: commit author set to obhieng <boxflashz3x@gmail.com>; prior entries used the payout wallet as author identity — gate does not check author identity, left as is.
+8. DO NOT submit / bundle with keypair / touch ~/.wallets/makefun-solana.json / use API key. Blind-judged: v1 stays pending Noe's explicit per-case submit order (no duel win possible from this VM). Remaining before submit (parent/Noe): transcript bundle + check with --transcripts, then submit before entries close 2026-12-07T20:00:00Z (03:00 WIB 8 Dec).
 
 ## Game design (v1)
 - One scene: the keeper's study on a storm night. Painted canvas background (sea + lighthouse beam through window, desk, bookshelf, portrait, fireplace).
